@@ -1,0 +1,13 @@
+.venv/
+venv/
+.git/
+__pycache__/
+*.pyc
+.coverage
+htmlcov/
+runs/
+modelos/
+dataset/
+temp_uploads/
+*.pt
+!best.pt

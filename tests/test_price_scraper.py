@@ -273,7 +273,7 @@ class TestScrapearOechsle(unittest.TestCase):
     def test_respuesta_valida(self, mock_get):
         fake_json = [
             {
-                "productName": "Producto Oechsle",
+                "productName": "Producto Oechsle Test",
                 "linkText": "producto-oechsle",
                 "items": [
                     {"sellers": [{"commertialOffer": {"Price": 1499.0}}]}

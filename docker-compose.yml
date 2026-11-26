@@ -1,27 +1,33 @@
-version: '3.8'
-
 services:
-  python-api:
-    build:
-      context: .
-      dockerfile: Dockerfile.python
-    container_name: visionprice-python
-    ports:
-      - "5000:5000"
-    networks:
-      - visionprice-net
-
-  php-web:
+  # Contenedor del Frontend (PHP + Apache)
+  web:
     build:
       context: .
       dockerfile: Dockerfile.php
-    container_name: visionprice-php
+    container_name: visionprice-web
     ports:
-      - "8080:80"
+      - "8000:80"
+    volumes:
+      - .:/var/www/html
     depends_on:
-      - python-api
+      - ia_backend
     networks:
       - visionprice-net
+    restart: unless-stopped
+
+  # Contenedor del Backend (Python / Flask / YOLO)
+  ia_backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.python
+    container_name: visionprice-ia
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+    networks:
+      - visionprice-net
+    restart: unless-stopped
 
 networks:
   visionprice-net:
